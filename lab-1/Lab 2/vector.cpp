@@ -1,54 +1,55 @@
-// vector.cpp
+#include <iostream> //For cout
+#include <vector>   //To initialize Vectors
+using namespace std;    // no more ::std
 
-#include <iostream>
-#include <vector>
-#include <iomanip>
-using namespace std;
-
-// Print each value and its memory address.
-void printMemVec(const vector<int>& v) {
-    cout << "Index  Value   Address\n";
-    cout << "-----  -----   -----------------\n";
-    for (size_t i = 0; i < v.size(); ++i) {
-        const void* addr = static_cast<const void*>(&v[i]);
-        cout << setw(5) << i << "  " << setw(5) << v[i] << "   " << addr << '\n';
+void printMemVec(const vector<int>& v) {    // A function that reads the vector without changing
+    cout << "Index  Value  Address\n";
+    cout << "----------------------\n";
+    for (size_t i = 0; i < v.size(); i++) {     // Loops to 0 to vector size
+        const int* addr = &v[i];                //Grabs from the memory address of element i
+        cout << i << "      " << v[i] << "      " << addr << "\n";      // prints index, value, address.
     }
-    if (v.empty()) cout << "(vector is empty)\n";
-    cout << '\n';
+    if (v.empty()) {                            // if no elements, prints "vector is empty"
+        cout << "(vector is empty)\n";
+    }
+    cout << "\n";
 }
 
-// Add 10 to every element (in place).
-void incVecBy10(vector<int>& v) {
-    for (int& x : v) x += 10;
+void incVecBy10(vector<int>& v) {        
+    for (size_t i = 0; i < v.size(); i++) {     //Loops through each index
+        v[i] = v[i] + 10;                       // adds 10 to each index
+    }
 }
 
 int main() {
-    const int SIZE = 5;            // number of items
+    const int SIZE = 5;     // naming a constant names SIZE with value of 5 
 
-    vector<int> vec;               // our list
-    vec.reserve(SIZE);             // pre-allocate space
+    vector<int> vec;        // creating an empty vector that will hold integers
 
-    // Fill with 100..104.
-    for (int i = 0; i < SIZE; ++i) vec.push_back(100 + i);
+    for (int i = 0; i < SIZE; i++) {        // loops that goes 5 times 
+        vec.push_back(100 + i);             //add the numbers 100,101,102,103,104 to the end of the vector, one per loop step.
+    }
 
-    cout << "Before Increment ---------\n";
-    printMemVec(vec);
+    cout << "Before Increment-----------\n";
+    printMemVec(vec);                         
 
-    incVecBy10(vec);               // add 10 to each
+    incVecBy10(vec);                           // calls function that loops though each index and adds 10
 
-    cout << "After Increment ----------\n";
-    printMemVec(vec);
+    cout << "After Increment------------\n";
+    printMemVec(vec);                           // prints the numbers after they have been incremented
 
-    if (!vec.empty()) vec.pop_back(); // remove last one
+    if (!vec.empty()) {                         // checks to see if the list is empty then removes the last number from the incremented list
+        vec.pop_back();
+    }
 
-    cout << "After Pop ----------------\n";
-    printMemVec(vec);
+    cout << "After Pop------------------\n";
+    printMemVec(vec);                             // Prints the 4 numbers in the list 
 
-    vec.push_back(101);            // add two values
-    vec.push_back(102);
+    vec.push_back(101);                            // adds 101 to the end of the list 
+    vec.push_back(102);                            // adds 102 to the end of the list  
 
-    cout << "After Push ---------------\n";
-    printMemVec(vec);
+    cout << "After Push-----------------\n";
+    printMemVec(vec);                               // prints the list after adding the 101 and 102 at the bottom of the list
 
     return 0;
 }
